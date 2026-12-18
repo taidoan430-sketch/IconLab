@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IconLab — tạo bộ icon iPhone</title>
+<style>
+:root{color-scheme:dark;--bg:#11131b;--surface:#1b1e2a;--edge:#2b3040;--text:#f1f2fa;--muted:#a8adbf;--accent:#b3a5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#26243c 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+button,input,select{font:inherit}button,input,select{border:1px solid var(--edge);border-radius:10px;background:#141721;color:var(--text);padding:10px 13px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#19182a;font-weight:800;border-color:transparent}button.danger{color:#ffb2bd}button:disabled{opacity:.45;cursor:not-allowed}main{max-width:1050px;margin:auto;padding:32px 24px 50px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px}h1{font-size:36px;letter-spacing:-1.8px;margin:0;line-height:1}h2{font-size:17px;margin:0 0 14px}p{margin:0;color:var(--muted)}.brand{display:flex;align-items:center;gap:14px}.mark{width:50px;height:50px;display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#28263f;border-radius:15px;padding:12px}.mark i{background:var(--accent);border-radius:4px}.mark i:nth-child(2){opacity:.6}.mark i:nth-child(3){opacity:.8}.chip{font-size:12px;border:1px solid var(--edge);padding:7px 12px;border-radius:99px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.card{background:var(--surface);border:1px solid var(--edge);padding:20px;border-radius:22px}.column{display:flex;flex-direction:column;gap:16px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{flex:1;min-width:125px}.field{display:grid;gap:7px;min-width:0;margin-bottom:12px}.field input, .field select{width:100%;min-width:0}.field label{font-size:12px;color:var(--muted);font-weight:650}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phone{background:linear-gradient(150deg,#191c2c,#0d1018 65%);border:1px solid #393d51;border-radius:26px;padding:16px;min-height:280px}.previewhead{display:flex;align-items:center;justify-content:space-between;color:#a6abba;font-size:12px;margin:0 0 14px}.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 7px}.tile{background:none;display:flex;align-items:center;flex-direction:column;border:1px solid transparent;padding:7px 2px;min-width:0;gap:8px;border-radius:12px}.tile.active{background:#302d48;border-color:#7768b5}.tile img{width:100%;max-width:63px;aspect-ratio:1;border-radius:22%;box-shadow:0 4px 12px #0005}.tile span{font-size:11px;color:#e5e5f0;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.empty{grid-column:1/-1;padding:25px;text-align:center;color:var(--muted)}.editorTop{display:flex;align-items:center;gap:15px;padding:0 0 14px}.editorTop img{width:82px;height:82px;border-radius:22%}.editorTop strong{display:block;font-size:18px}.palette{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}.swatch{width:34px;height:34px;border:1px solid #ffffff45;border-radius:50%;padding:0}.help{font-size:12px;margin-top:12px}.export{display:grid;gap:12px}.notice{font-size:12px;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px}.status{min-height:20px;color:#cabeff;font-size:13px}.hidden{display:none!important}.fileLabel{cursor:pointer;border:1px solid var(--edge);border-radius:10px;padding:10px 12px;background:#151822;display:block;text-align:center}.fileLabel:hover{border-color:var(--accent)}.footerActions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.footerActions button{flex:1}.detail{color:var(--muted);font-size:12px}
+@media(max-width:720px){main{padding:22px 14px} .workspace{grid-template-columns:1fr}h1{font-size:31px}.chip{display:none}.card{padding:15px}.icons{gap:8px}.phone{min-height:200px}.split{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>IconLab</h1><p>Tạo icon iPhone của riêng m.</p></div></div><span class="chip">Offline · iOS 18</span></header>
+<div class="workspace">
+ <div class="column">
+ <section class="card">
+ <h2>Bộ icon</h2>
+ <div class="field"><label for="theme">Tên bộ giao diện</label><input id="theme" value="Midnight" maxlength="60"></div>
+ <div class="phone"><div class="previewhead"><span>Màn hình chính</span><span id="count"></span></div><div id="icons" class="icons"></div></div>
+ <div class="toolbar" style="margin-top:14px"><select id="catalog" aria-label="Chọn ứng dụng"></select><button id="add" class="primary">+ Thêm</button><button id="custom">+ Riêng</button></div>
+ </section>
+ <section class="card export">
+ <h2 style="margin:0">Xuất bộ icon</h2>
+ <p class="notice">Tải profile chỉ chứa Web Clip có thể xóa; không đổi icon gốc. Liên kết có thể không mở được một số app. Chỉ cài hồ sơ do chính m tạo.</p>
+ <button class="primary" id="export">Tải .mobileconfig</button><p id="status" class="status" role="status" aria-live="polite"></p>
+ <p class="detail">Chuyển tệp sang iPhone. Mở hồ sơ từ Files, Mail hoặc Safari, kiểm tra nội dung trong Cài đặt › Cài đặt chung › VPN & Quản lý thiết bị trước khi cài. Ẩn icon cũ nếu thích.</p>
+ </section>
+ </div>
+ <section class="card">
+ <h2>Chỉnh icon</h2><div id="nothing" class="notice">Chọn hoặc thêm một icon để chỉnh.</div>
+ <div id="editor" class="hidden">
+ <div class="editorTop"><img id="hero" alt="Xem trước icon"><div><strong id="heroName"></strong><span class="detail">Ảnh xem trước 180 × 180</span></div></div>
+ <div class="field"><label for="name">Tên hiển thị</label><input id="name" maxlength="40"></div>
+ <div class="field"><label for="url">URL mở ứng dụng</label><input id="url" inputmode="url" placeholder="spotify://"></div>
+ <div class="split"><div class="field"><label for="glyph">Biểu tượng</label><select id="glyph"></select></div><div class="field"><label for="shape">Hình trong icon</label><select id="shape"><option value="square">Vuông</option><option value="round">Bo góc</option><option value="circle">Tròn</option></select></div></div>
+ <div class="field"><label for="color">Màu nền</label><input id="color" type="color" style="height:42px;padding:5px"></div>
+ <div class="palette" id="palette"></div>
+ <label class="fileLabel" for="file">Chọn ảnh cá nhân</label><input class="hidden" type="file" accept="image/*" id="file">
+ <p class="help">Chỉ dùng URL chính thức của app. Không nhập thông tin tài khoản hoặc đường dẫn giả mạo app ngân hàng.</p>
+ <div class="footerActions"><button id="clearPhoto">Bỏ ảnh</button><button id="remove" class="danger">Xóa icon</button></div>
+ </div>
+ </section>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const uid=()=>globalThis.crypto?.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)});
+const catalog=[
+ ['Facebook','fb://','●','#1877f2'],['Instagram','instagram://app','◎','#b52b82'],['YouTube','youtube://','▶','#e73542'],['TikTok','tiktok://','♫','#222634'],['Spotify','spotify://','≋','#189b60'],['Messenger','fb-messenger://','ϟ','#3366fd'],['Zalo','zalo://','◉','#1687ed'],['Telegram','tg://','➤','#3390d5'],['Discord','discord://','✣','#5865f2'],['Reddit','reddit://','☻','#e96139'],['Maps','maps://','⌖','#4aa77b'],['Mail','mailto:','✉','#2f83e9'],['Tìm kiếm web','https://www.google.com/','⌕','#4f88aa']
+];
+const glyphs=['✦','●','◎','▶','♫','≋','ϟ','◉','➤','✣','☻','⌖','✉','⌕','♥','★','◆','⬟','☾','＋','⌘','⚑'];
+function item(a){return {id:uid(),name:a[0],url:a[1],glyph:a[2],color:a[3],shape:'square',photo:null}}
+let icons=catalog.slice(0,8).map(a=>({...item(a),color:'#282b3c'})), selected=icons[0].id;
+const palettes=['#111111','#282b3c','#4d63aa','#744ab0','#a74d53','#366c65','#bf8347','#f3c2d4'];
+function report(msg){$('status').textContent=msg}
+function store(){try{localStorage.setItem('iconlab-web-v1',JSON.stringify({theme:$('theme').value,icons,selected}))}catch{}}
+try{const saved=JSON.parse(localStorage.getItem('iconlab-web-v1')||'null');if(saved&&Array.isArray(saved.icons)){icons=saved.icons;selected=saved.selected;$('theme').value=saved.theme||'Midnight'}}catch{}
+for (let i=0;i<catalog.length;i++){let option=document.createElement('option');option.value=i;option.textContent=catalog[i][0];$('catalog').append(option)}
+for (const g of glyphs){let option=document.createElement('option');option.value=g;option.textContent=g;$('glyph').append(option)}
+for (const c of palettes){let button=document.createElement('button');button.className='swatch';button.style.background=c;button.title='Màu '+c;button.setAttribute('aria-label','Màu '+c);button.onclick=()=>{$('color').value=c;change()};$('palette').append(button)}
+function active(){return icons.find(i=>i.id===selected)}
+function png(icon){
+ return new Promise(resolve=>{
+  const c=document.createElement('canvas');c.width=c.height=180;const ctx=c.getContext('2d');ctx.fillStyle='#11131a';ctx.fillRect(0,0,180,180);
+  const pad=icon.shape==='square'?0:13;const s=180-pad*2;const r=icon.shape==='circle'?s/2:icon.shape==='round'?32:0;
+  ctx.save();ctx.beginPath();if(r&&ctx.roundRect)ctx.roundRect(pad,pad,s,s,r);else ctx.rect(pad,pad,s,s);ctx.clip();ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(icon.color)?icon.color:'#282b3c';ctx.fillRect(pad,pad,s,s);
+  function drawGlyph(){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 86px system-ui, sans-serif';ctx.fillStyle='white';ctx.fillText(icon.glyph||'✦',90,91);done()}
+  function done(){ctx.restore();resolve(c.toDataURL('image/png'))}
+  if(icon.photo){const img=new Image();img.onload=()=>{const scale=Math.max(s/img.width,s/img.height);const w=img.width*scale,h=img.height*scale;ctx.drawImage(img,90-w/2,90-h/2,w,h);done()};img.onerror=drawGlyph;img.src=icon.photo}else drawGlyph();
+ });
+}
+let rev=0;
+async function render(){
+ const now=++rev;const current=active();$('count').textContent=icons.length+' icon';$('export').disabled=!icons.length;$('editor').classList.toggle('hidden',!current);$('nothing').classList.toggle('hidden',!!current);
+ const parent=$('icons');parent.replaceChildren();
+ if(!icons.length){const p=document.createElement('p');p.className='empty';p.textContent='Chưa có icon';parent.append(p)}
+ for(const icon of icons){
+   const tile=document.createElement('button');tile.className='tile'+(icon.id===selected?' active':'');tile.setAttribute('aria-label','Chỉnh '+icon.name);
+   const img=document.createElement('img');img.alt='';tile.append(img);png(icon).then(url=>{if(now===rev)img.src=url});
+   const label=document.createElement('span');label.textContent=icon.name||'Icon';tile.append(label);tile.onclick=()=>{selected=icon.id;render()};parent.append(tile)
+ }
+ if(current){$('name').value=current.name;$('url').value=current.url;$('glyph').value=current.glyph;$('shape').value=current.shape;$('color').value=current.color;$('heroName').textContent=current.name||'Icon';png(current).then(url=>{if(now===rev)$('hero').src=url});$('clearPhoto').disabled=!current.photo}
+ store();
+}
+function change(){const i=active();if(!i)return;i.name=$('name').value;i.url=$('url').value;i.glyph=$('glyph').value;i.shape=$('shape').value;i.color=$('color').value;render()}
+for(const id of ['name','url','glyph','shape','color']){$(id).addEventListener('change',change)}
+$('theme').addEventListener('input',store);
+$('add').onclick=()=>{let i=item(catalog[Number($('catalog').value)]);icons.push(i);selected=i.id;render()};
+$('custom').onclick=()=>{let i=item(['Icon mới','','✦','#282b3c']);icons.push(i);selected=i.id;render();$('name').focus()};
+$('remove').onclick=()=>{icons=icons.filter(i=>i.id!==selected);selected=icons[0]?.id;render()};
+$('clearPhoto').onclick=()=>{if(active()){active().photo=null;render()}};
+$('file').onchange=async e=>{
+ const f=e.target.files[0],i=active();if(!f||!i)return;
+ if(f.size>12000000){report('Ảnh quá lớn. Chọn ảnh dưới 12 MB.');return}
+ try{const bmp=await createImageBitmap(f);const c=document.createElement('canvas');c.width=c.height=360;let k=Math.max(360/bmp.width,360/bmp.height);c.getContext('2d').drawImage(bmp,180-bmp.width*k/2,180-bmp.height*k/2,bmp.width*k,bmp.height*k);bmp.close();i.photo=c.toDataURL('image/png');render();report('Đã thêm ảnh.')}catch{report('Không đọc được ảnh.')}e.target.value='';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function validURL(s){if(!s||s.length>2048||/\s/.test(s))return false;try{const p=new URL(s);return !['file:','data:','javascript:','http:','itms-services:','prefs:','app-prefs:'].includes(p.protocol)&&(p.protocol!=='https:'||!!p.hostname)}catch{return false}}
+const key=(k,v)=>'<key>'+esc(k)+'</key>'+v;
+const str=s=>'<string>'+esc(s)+'</string>';
+const b=v=>v?'<true/>':'<false/>';
+async function makeProfile(){
+ if(!icons.length)throw Error('Thêm ít nhất một icon.');
+ const profile=uid(),out=[];
+ for(const i of icons){
+  if(!i.name.trim()||!validURL(i.url))throw Error('Kiểm tra tên hoặc URL của '+(i.name||'icon mới')+'.');
+  const id=uid(),image=(await png(i)).split(',')[1];
+  out.push('<dict>'+key('PayloadType',str('com.apple.webClip.managed'))+key('PayloadVersion','<integer>1</integer>')+key('PayloadIdentifier',str('vn.iconlab.'+profile+'.'+id))+key('PayloadUUID',str(id))+key('PayloadDisplayName',str(i.name))+key('Label',str(i.name))+key('URL',str(i.url))+key('Icon','<data>'+image+'</data>')+key('IsRemovable',b(true))+key('FullScreen',b(false))+key('Precomposed',b(true))+'</dict>');
+ }
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict>'+key('PayloadType',str('Configuration'))+key('PayloadVersion','<integer>1</integer>')+key('PayloadIdentifier',str('vn.iconlab.'+profile))+key('PayloadUUID',str(profile))+key('PayloadDisplayName',str('IconLab – '+($('theme').value||'Bộ icon')))+key('PayloadDescription',str('Bộ Web Clip tự tạo, có thể xóa.'))+key('PayloadRemovalDisallowed',b(false))+key('PayloadContent','<array>'+out.join('')+'</array>')+'</dict></plist>';
+}
+$('export').onclick=async()=>{const button=$('export');button.disabled=true;try{const body=await makeProfile();const blob=new Blob([body],{type:'application/x-apple-aspen-config'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='IconLab-Theme.mobileconfig';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);report('Đã tạo hồ sơ. Kiểm tra tệp trong thư mục tải về.')}catch(e){report(e.message)}finally{button.disabled=!icons.length}};
+render();
+</script></body></html>

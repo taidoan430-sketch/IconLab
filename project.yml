@@ -1,0 +1,40 @@
+name: IconLab
+options:
+  bundleIdPrefix: vn.iconlab
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    exactVersion: 0.9.19
+targets:
+  IconLab:
+    type: application
+    platform: iOS
+    sources:
+      - path: IconLab
+    dependencies:
+      - package: ZIPFoundation
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.iconlab.phong
+        PRODUCT_NAME: IconLab
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: IconLab
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  IconLab:
+    build:
+      targets:
+        IconLab: all
+    run:
+      config: Debug
+    archive:
+      config: Release
